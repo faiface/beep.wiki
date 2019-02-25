@@ -20,7 +20,7 @@ func main() {
 
 Put some MP3/WAV/OGG/FLAC song in the directory of your program. I put `Rockafeller Skank.mp3` by the awesome [Fatboy Slim](https://en.wikipedia.org/wiki/Fatboy_Slim). You can put any song you like.
 
-Now, we need to open the file, so that we can decode and play it. We do this simply with the standard `os.Open`:
+Now, we need to open the file, so that we can decode and play it. We do this simply with the standard [`os.Open`](https://golang.org/pkg/os/#Open):
 
 ```go
 package main
@@ -33,10 +33,102 @@ import (
 )
 
 func main() {
-	f, err := os.Open("Crescendolls.mp3")
+	f, err := os.Open("Rockafeller Skank.mp3")
 	if err != nil {
 		log.Fatal(err)
 	}
 }
 
 ```
+
+Now, since my file is an MP3, I import [`github.com/faiface/beep/mp3`](https://godoc.org/github.com/faiface/beep/mp3) and decode it with `mp3.Decode`. If your file is a WAV, use [`github.com/faiface/beep/wav`](https://godoc.org/github.com/faiface/beep/wav) and similarly for other formats.
+
+```go
+	f, err := os.Open("Rockafeller Skank.mp3")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	streamer, format, err := mp3.Decode(f)
+	if err != nil {
+		log.Fatal(err)
+	}
+```
+
+The function `mp3.Decode` returned two very interesting values and one uninteresting error. The first one - the `streamer` - is something we can use to actually play the song. The second one - the `format` - tells us something about the song, most importantly, its [sample rate](https://en.wikipedia.org/wiki/Sample_rate).
+
+> **Before we get into the rough action, here's an important fact:** `mp3.Decode` _does not_ immediately read and decode the file. It simply returns a streamer that does the reading and decoding on-line (when needed). That way, you can actually stream gigabytes long files directly from the disk consuming almost no RAM. The main consequence/gotcha is that you can't close the file `f`. In fact, don't close it at all. Use `streamer.Close()` instead, it'll take care of that. (You can actually load a file into the memory with [Buffer](https://godoc.org/github.com/faiface/beep#Buffer) as we'll learn later.)
+
+And we'll do exactly that:
+
+```go
+	streamer, format, err := mp3.Decode(f)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer streamer.Close()
+```
+
+Now, **what's a streamer**? Well, for one, [it's an interface](https://godoc.org/github.com/faiface/beep#Streamer). You can think of it as a [`io.Reader`](https://golang.org/pkg/io/#Reader) for audio samples.
+
+> **What are audio samples?** I'm sure you're familiar with the concept of a sound wave, which, in it's simplest form, looks like a sine-wave. It indicates the air pressure at any point of time. Now, samples are used to store this sound wave by storing the air pressure at discrete, evenly spaced points of time. If we store the air pressure 44100 times per second, then the sample rate it 44100 samples per second.
+>
+> In Beep, samples are represented by the type `[2]float64`. They are two floats, because one float is for the left speaker and the other one is for the right speaker. `Streamers`'s analogue of the `io.Reader`'s `Read` method is the `Stream` method, which has this signature: `Stream(samples [][2]float64) (n int, ok bool)`. It looks very much like `Read`, takes a slice of samples, fills it, and returns how many samples it filled.
+
+One important thing about a streamer is that it drains, just like an `io.Reader`, once you stream it, it's gone. Of course, `mp3.Decode` returns an [`beep.StreamSeeker`](https://godoc.org/github.com/faiface/beep#StreamSeeker), so we can rewind it back to the beginning and play it again. The main point is that a `Streamer` is stateful, like an audio tape.
+
+Okay, onto waking up the neighbors!
+
+Beep has a dedicated [`github.com/faiface/beep/speaker`](https://godoc.org/github.com/faiface/beep/speaker) package for blasting the sounds, which uses [Oto](https://github.com/hajimehoshi/oto) under the hood. The first thing we need to do is to initialize the speaker.
+
+```go
+	streamer, format, err := mp3.Decode(f)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer streamer.Close()
+
+	speaker.Init(format.SampleRate, format.SampleRate.N(time.Second/10))
+```
+
+Whoa, there's a lot going on here! The function `speaker.Init` takes two arguments: the sample rate, and the buffer size.
+
+**The sample rate argument** simply tells the speaker how quickly it should push the samples to the output. We tell it to do it at exactly `format.SampleRate` samples per second, so that the song plays at the correct speed.
+
+**The second argument** is the buffer size. This is the number of samples the speaker stores before putting them out. This is to avoid glitches in the playback when the program isn't perfectly synchronized with the speaker. _Larger the buffer, better the stability. Smaller the buffer, lower the latency._ We calculate the size of the buffer using the [`SampleRate.N`](https://godoc.org/github.com/faiface/beep#SampleRate.N) (`N` stands for _number_), which calculates the number of samples contained in the provided duration. There's an inverse [`SampleRate.D`](https://godoc.org/github.com/faiface/beep#SampleRate.D) method. We chose the buffer size of 1/10 of a second.
+
+> **An important notice:** Don't call `speaker.Init` each time you want to play something! Generally, you only want to call it once at the beginning of your program. Calling it again and again will reset the speaker, preventing you from playing multiple sounds simultaneously.
+
+Now, we can finally play the streamer!
+
+```go
+	speaker.Init(format.SampleRate, format.SampleRate.N(time.Second/10))
+
+	speaker.Play(streamer)
+```
+
+**Let's run it!**
+
+```
+$ go run hello-beep.go
+$
+```
+
+Nothing? The program just finished immediately.
+
+That's because `speaker.Play` is an asynchronous call. It _starts_ playing the streamer, but doesn't wait until it finishes playing. We can fix this temporarily with `select {}` which makes the program hang forever:
+
+```go
+	speaker.Init(format.SampleRate, format.SampleRate.N(time.Second/10))
+
+	speaker.Play(streamer)
+	select {}
+```
+
+**Run it again!**
+
+```
+$ go run hello-beep.go
+```
+
+Now it works! Perfect.
