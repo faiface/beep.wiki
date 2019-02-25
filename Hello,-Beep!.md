@@ -116,7 +116,7 @@ $
 
 Nothing? The program just finished immediately.
 
-That's because `speaker.Play` is an asynchronous call. It _starts_ playing the streamer, but doesn't wait until it finishes playing. We can fix this temporarily with `select {}` which makes the program hang forever:
+That's because [`speaker.Play`](https://godoc.org/github.com/faiface/beep/speaker#Play) is an asynchronous call. It _starts_ playing the streamer, but doesn't wait until it finishes playing. We can fix this temporarily with `select {}` which makes the program hang forever:
 
 ```go
 	speaker.Init(format.SampleRate, format.SampleRate.N(time.Second/10))
@@ -132,3 +132,61 @@ $ go run hello-beep.go
 ```
 
 Now it works! Perfect.
+
+But it's kinda ugly. We can fix it! Beep provides and function called [`beep.Seq`](https://godoc.org/github.com/faiface/beep#Seq) that takes multiple streamers and returns a new streamer that plays them one by one. How is that useful for us now? Beep also provides another function called [`beep.Callback`](https://godoc.org/github.com/faiface/beep#Callback) which takes a function and returns a streamer that doesn't really play anything, but instead calls the given function. Combining `beep.Seq` and `beep.Callback`, we can make our program wait until the song finishes:
+
+```go
+	speaker.Init(format.SampleRate, format.SampleRate.N(time.Second/10))
+
+	done := make(chan bool)
+	speaker.Play(beep.Seq(streamer, beep.Callback(func() {
+		done <- true
+	})))
+
+	<-done
+```
+
+So, what did we do? We told the speaker to play a sequence of two streamers: one is our song. Now, when the song finishes, the callback streamer starts playing. It doesn't play anything, but instead sends a value over the `done` channel, causing our program to finish. Neat!
+
+> **Why not make the `speaker.Play` blocking instead?** The reason for this design choice is that making `speaker.Play` blocking would result in many goroutine leaks when dealing with various composite streamers. We'll learn about those in the next part.
+
+When we run the program now, it hangs until the song finishes playing, then quits. Exactly as we intended!
+
+## Dealing with different sample rates
+
+In the code above, we explicitly initialized the speaker to use the same sample rate as the song we loaded. But what if that's not the case? What if the speaker has a different sample rate than the audio file? This can happen particularly when we have multiple audio files, each with a different sample rate.
+
+**Let's see what happens!**
+
+Change the speaker initialization to this:
+
+```go
+	sr := format.SampleRate * 2
+	speaker.Init(sr, sr.N(time.Second/10))
+```
+
+We've doubled the sample rate.
+
+```
+$ go run hello-beep.go
+```
+
+Unsurprisingly, it plays _double speed_! What can we do about it? Well, for one we can enjoy the fun! But we can also fix it with [`beep.Resample`](https://godoc.org/github.com/faiface/beep#Resample):
+
+```go
+	done := make(chan bool)
+	resampled := beep.Resample(4, format.SampleRate, sr, streamer)
+	speaker.Play(beep.Seq(resampled, beep.Callback(func() {
+		done <- true
+	})))
+
+	<-done
+```
+
+Now we're playing the `resampled` streamer instead of the original one. The `beep.Resample` function takes four arguments: quality index, the old sample rate, the new sample rate, and a streamer. It returns a new steamer, which plays the provided streamer in the new sample rate, assuming the original streamer was in the old sample rate. You can learn more about the quality index in the [documentation of the function](https://godoc.org/github.com/faiface/beep#Resample).
+
+When we play it now, it sounds just like before! So, that's how you deal with sample rates.
+
+You can also use `beep.Resample`, and especially it's variant [`beep.ResampleRatio`](https://godoc.org/github.com/faiface/beep#ResampleRatio) to speed up and slow down audio. Try it with your favorite songs, it's really cool! The resampler has a very good quality too.
+
+Alright, that's all for this part, see you in the next one!
