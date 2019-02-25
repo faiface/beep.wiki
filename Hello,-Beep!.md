@@ -176,8 +176,9 @@ $ go run hello-beep.go
 Unsurprisingly, it plays at _double speed_! What can we do about it? Well, for one we can enjoy the fun! But we can also fix it with [`beep.Resample`](https://godoc.org/github.com/faiface/beep#Resample):
 
 ```go
-	done := make(chan bool)
 	resampled := beep.Resample(4, format.SampleRate, sr, streamer)
+
+	done := make(chan bool)
 	speaker.Play(beep.Seq(resampled, beep.Callback(func() {
 		done <- true
 	})))
