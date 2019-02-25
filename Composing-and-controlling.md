@@ -1,6 +1,6 @@
 In this part, we'll learn how to compose new, more complex streamers out of simpler ones and how to control their playback.
 
-We'll start roughly where we left off in the previous part (exluding the resampling). If you don't have the code, here it is:
+We'll start roughly where we left off in the previous part (excluding the resampling). If you don't have the code, here it is:
 
 ```go
 package main
@@ -85,3 +85,60 @@ Now onto some composing and controlling!
 
 ## Loop
 
+Making new streamers from old ones, that's a common pattern in Beep. We've already seen it with [`beep.Resample`](https://godoc.org/github.com/faiface/beep#Resample). The new streamer functions by using the old streamer under the hood, somehow manipulating its samples.
+
+Another such streamer is [`beep.Loop`](https://godoc.org/github.com/faiface/beep#Loop). It's a very simple one. Keep all the code as is, just add the `loop :=` line and edit `speaker.Play` to play the `loop`.
+
+```go
+	loop := beep.Loop(3, streamer)
+
+	done := make(chan bool)
+	speaker.Play(beep.Seq(loop, beep.Callback(func() {
+		done <- true
+	})))
+```
+
+The `beep.Loop` function takes two arguments: the loop count, and a [`beep.StreamSeeker`](https://godoc.org/github.com/faiface/beep#StreamSeeker). It can't take just a regular `beep.Streamer` because it needs to rewind it for looping. Thankfully, the `streamer` is a `beep.StreamSeeker`.
+
+Now, run the program and wait until the audio finishes:
+
+```
+$ go run loop.go
+1s
+2s
+3s
+...
+3m33s
+1s
+2s
+...
+```
+
+When the song finishes, it starts over. And it does it precisely 3 times. If we set the loop count to negative, e.g. -1, it would loop indefinitely.
+
+Maybe your song is too long and it takes too much to finish. No problemo! We can speed it up with [`beep.ResampleRatio`](https://godoc.org/github.com/faiface/beep#ResampleRatio):
+
+```go
+	loop := beep.Loop(3, streamer)
+	fast := beep.ResampleRatio(4, 5, loop)
+
+	done := make(chan bool)
+	speaker.Play(beep.Seq(fast, beep.Callback(func() {
+		done <- true
+	})))
+```
+
+This speeds the playback 5x, so the output will look like this:
+
+```
+$ go run loop.go
+5s
+10s
+15s
+20s
+...
+```
+
+Enjoy.
+
+**Notice one thing.** We've wrapped the original `streamer` in `beep.Loop`, then we wrapped that in `beep.ResampleRatio`, but we're still getting and printing the current position directly from the original `streamer`! That's right. It nicely demonstrates how `beep.Loop` and `beep.ResampleRatio` use the original streamer, each time taking only as much data as they need.
