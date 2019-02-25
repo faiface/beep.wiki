@@ -87,7 +87,7 @@ Now onto some composing and controlling!
 
 Making new streamers from old ones, that's a common pattern in Beep. We've already seen it with [`beep.Resample`](https://godoc.org/github.com/faiface/beep#Resample) and [`beep.Seq`](https://godoc.org/github.com/faiface/beep#Seq). The new streamer functions by using the old streamer under the hood, somehow manipulating its samples.
 
-Another such streamer is [`beep.Loop`](https://godoc.org/github.com/faiface/beep#Loop). It's a very simple one. Keep all the code as is, just add the `loop := ...` line and edit `speaker.Play` to play the `loop`.
+Another such streamer is [`beep.Loop`](https://godoc.org/github.com/faiface/beep#Loop). It's a very simple one. Keep all the code as is, just add the `loop := ...` line and edit `speaker.Play` to play the `loop`:
 
 ```go
 	loop := beep.Loop(3, streamer)
