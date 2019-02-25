@@ -133,6 +133,8 @@ $ go run hello-beep.go
 
 Now it works! Perfect.
 
+> **Note:** You can easily play multiple streamers simultaneously, simply by sending all of them to the speaker with `speaker.Play`.
+
 But it's kinda ugly. We can fix it! Beep provides and function called [`beep.Seq`](https://godoc.org/github.com/faiface/beep#Seq) that takes multiple streamers and returns a new streamer that plays them one by one. How is that useful for us now? Beep also provides another function called [`beep.Callback`](https://godoc.org/github.com/faiface/beep#Callback) which takes a function and returns a streamer that doesn't really play anything, but instead calls the given function. Combining `beep.Seq` and `beep.Callback`, we can make our program wait until the song finishes:
 
 ```go
