@@ -71,7 +71,7 @@ And we'll do exactly that:
 
 Now, **what's a streamer**? Well, for one, [it's an interface](https://godoc.org/github.com/faiface/beep#Streamer). You can think of it as a [`io.Reader`](https://golang.org/pkg/io/#Reader) for audio samples.
 
-> **What are audio samples?** I'm sure you're familiar with the concept of a sound wave. It indicates the air pressure at any point of time. Now, samples are used to store this sound wave by storing the air pressure at discrete, evenly spaced points of time. If we store the air pressure 44100 times per second, then the sample rate it 44100 samples per second.
+> **What are audio samples?** I'm sure you're familiar with the concept of a sound wave. It indicates the air pressure at any point of time. Samples are used to store this sound wave by storing the air pressure at discrete, evenly spaced points of time. If we store the air pressure 44100 times per second, then the sample rate it 44100 samples per second.
 >
 > In Beep, samples are represented by the type `[2]float64`. They are two floats, because one float is for the left speaker and the other one is for the right speaker. `Streamers`'s analogue of the `io.Reader`'s `Read` method is the `Stream` method, which has this signature: `Stream(samples [][2]float64) (n int, ok bool)`. It looks very much like `Read`, takes a slice of samples, fills it, and returns how many samples it filled.
 
