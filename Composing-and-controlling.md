@@ -128,7 +128,7 @@ Maybe your song is too long and it takes too much to finish. No problemo! We can
 	})))
 ```
 
-This speeds the playback 5x, so the output will look like this:
+This speeds up the playback 5x, so the output will look like this:
 
 ```
 $ go run loop.go
