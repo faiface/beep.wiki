@@ -150,7 +150,7 @@ But it's kinda ugly. We can fix it! Beep provides and function called [`beep.Seq
 
 What have we done? We've told the speaker to play a sequence of two streamers: one is our song. Now, when the song finishes, the callback streamer starts playing. It doesn't play anything but instead sends a value over the `done` channel, causing our program to finish. Neat!
 
-> **Why not make the `speaker.Play` blocking instead?** The reason for this design choice is that making `speaker.Play` blocking would result in many goroutine leaks when dealing with various composite streamers. We'll learn about those in the next part.
+> **Why not make the `speaker.Play` blocking instead?** The reason for this design choice is that making `speaker.Play` blocking would possibly result in goroutine leaks when dealing with various composite streamers. We'll learn about those in the next part.
 
 When we run the program now, it hangs until the song finishes playing, then quits. Exactly as we intended!
 
