@@ -41,7 +41,7 @@ func main() {
 
 ```
 
-Since my file is an MP3, I import [`github.com/faiface/beep/mp3`](https://godoc.org/github.com/faiface/beep/mp3) and decode it with `mp3.Decode`. If your file is a WAV, use [`github.com/faiface/beep/wav`](https://godoc.org/github.com/faiface/beep/wav) and similarly for other formats.
+Since my file is an MP3, I import [`github.com/faiface/beep/mp3`](https://godoc.org/github.com/faiface/beep/mp3) and decode it with `mp3.Decode`. If your file is a WAV, use [`github.com/faiface/beep/wav`](https://godoc.org/github.com/faiface/beep/wav) and similarly with other formats.
 
 ```go
 	f, err := os.Open("Rockafeller Skank.mp3")
