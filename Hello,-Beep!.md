@@ -191,6 +191,6 @@ It returns a new steamer, which plays the provided streamer in the new sample ra
 
 Now it plays in the original speed as before! So, that's how you deal with sample rates.
 
-You can also use `beep.Resample`, and especially it's variant [`beep.ResampleRatio`](https://godoc.org/github.com/faiface/beep#ResampleRatio) to speed up and slow down audio. Try it with your favorite songs, it's really cool! The resampler has a very good quality too.
+You can also use `beep.Resample`, and especially it's variant [`beep.ResampleRatio`](https://godoc.org/github.com/faiface/beep#ResampleRatio), to speed up and slow down audio. Try it with your favorite songs, it's really cool! The resampler has a very good quality too.
 
 Alright, that's all for this part, see you in the next one!
