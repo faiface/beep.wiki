@@ -20,7 +20,7 @@ func main() {
 
 Put some MP3/WAV/OGG/FLAC song in the directory of your program. I put `Rockafeller Skank.mp3` by the awesome [Fatboy Slim](https://en.wikipedia.org/wiki/Fatboy_Slim). You can put any song you like.
 
-Now, we need to open the file, so that we can decode and play it. We do this simply with the standard [`os.Open`](https://golang.org/pkg/os/#Open):
+Now we need to open the file, so that we can decode and play it. We do this simply with the standard [`os.Open`](https://golang.org/pkg/os/#Open):
 
 ```go
 package main
@@ -41,7 +41,7 @@ func main() {
 
 ```
 
-Now, since my file is an MP3, I import [`github.com/faiface/beep/mp3`](https://godoc.org/github.com/faiface/beep/mp3) and decode it with `mp3.Decode`. If your file is a WAV, use [`github.com/faiface/beep/wav`](https://godoc.org/github.com/faiface/beep/wav) and similarly for other formats.
+Since my file is an MP3, I import [`github.com/faiface/beep/mp3`](https://godoc.org/github.com/faiface/beep/mp3) and decode it with `mp3.Decode`. If your file is a WAV, use [`github.com/faiface/beep/wav`](https://godoc.org/github.com/faiface/beep/wav) and similarly for other formats.
 
 ```go
 	f, err := os.Open("Rockafeller Skank.mp3")
