@@ -114,7 +114,7 @@ $ go run loop.go
 ...
 ```
 
-When the song finishes, it starts over. And it does it precisely 3 times. If we set the loop count to negative, e.g. -1, it would loop indefinitely.
+When the song finishes, it starts over. It will play 3x in total. If we set the loop count to negative, e.g. `-1`, it will loop indefinitely.
 
 Maybe your song is too long and it takes too much to finish. No problemo! We can speed it up with [`beep.ResampleRatio`](https://godoc.org/github.com/faiface/beep#ResampleRatio) (the first argument, `4`, is once again the quality index):
 
