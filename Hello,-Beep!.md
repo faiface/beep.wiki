@@ -187,7 +187,7 @@ Now we're playing the `resampled` streamer instead of the original one. The `bee
 
 It returns a new steamer, which plays the provided streamer in the new sample rate, assuming the original streamer was in the old sample rate. You can learn more about the quality index in the [documentation of the function](https://godoc.org/github.com/faiface/beep#Resample), but simply put, if you put a larger quality index, you'll get better quality but more CPU consumption and vice versa. The value of `4` is a reasonable value for real-time, good-quality resampling.
 
-When we play it now, it sounds just like before! So, that's how you deal with sample rates.
+Now it plays in the original speed as before! So, that's how you deal with sample rates.
 
 You can also use `beep.Resample`, and especially it's variant [`beep.ResampleRatio`](https://godoc.org/github.com/faiface/beep#ResampleRatio) to speed up and slow down audio. Try it with your favorite songs, it's really cool! The resampler has a very good quality too.
 
