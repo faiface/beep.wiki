@@ -1,6 +1,6 @@
 ### [Home](https://github.com/faiface/pixel/wiki)
 
-### [Hello, Beep!]()
+### [Hello, Beep!](https://github.com/faiface/beep/wiki/Hello,-Beep!)
 ### [Composing and controlling]()
 ### [To buffer, or not to buffer, that is the question]()
 ### [Making own streamers]()
