@@ -79,7 +79,7 @@ One important thing about a streamer is that it drains, just like an `io.Reader`
 
 Okay, onto waking up the neighbors!
 
-Beep has a dedicated [`github.com/faiface/beep/speaker`](https://godoc.org/github.com/faiface/beep/speaker) package for blasting the sounds, which uses [Oto](https://github.com/hajimehoshi/oto) under the hood. The first thing we need to do is to initialize the speaker.
+Beep has a dedicated [`github.com/faiface/beep/speaker`](https://godoc.org/github.com/faiface/beep/speaker) package for blasting sound, which uses [Oto](https://github.com/hajimehoshi/oto) under the hood. The first thing we need to do is to initialize the speaker.
 
 ```go
 	streamer, format, err := mp3.Decode(f)
