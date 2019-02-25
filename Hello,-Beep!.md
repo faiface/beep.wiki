@@ -183,7 +183,9 @@ Unsurprisingly, it plays _double speed_! What can we do about it? Well, for one 
 	<-done
 ```
 
-Now we're playing the `resampled` streamer instead of the original one. The `beep.Resample` function takes four arguments: quality index, the old sample rate, the new sample rate, and a streamer. It returns a new steamer, which plays the provided streamer in the new sample rate, assuming the original streamer was in the old sample rate. You can learn more about the quality index in the [documentation of the function](https://godoc.org/github.com/faiface/beep#Resample), but simply put, if you put a larger quality index, we'll get better quality but more CPU consumption and vice versa. The value of `4` is a reasonable value for real-time, good-quality resampling.
+Now we're playing the `resampled` streamer instead of the original one. The `beep.Resample` function takes four arguments: quality index, the old sample rate, the new sample rate, and a streamer.
+
+It returns a new steamer, which plays the provided streamer in the new sample rate, assuming the original streamer was in the old sample rate. You can learn more about the quality index in the [documentation of the function](https://godoc.org/github.com/faiface/beep#Resample), but simply put, if you put a larger quality index, we'll get better quality but more CPU consumption and vice versa. The value of `4` is a reasonable value for real-time, good-quality resampling.
 
 When we play it now, it sounds just like before! So, that's how you deal with sample rates.
 
