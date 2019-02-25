@@ -69,7 +69,7 @@ And we'll do exactly that:
 	defer streamer.Close()
 ```
 
-Now, **what's a streamer**? Well, for one, [it's an interface](https://godoc.org/github.com/faiface/beep#Streamer). You can think of it as a [`io.Reader`](https://golang.org/pkg/io/#Reader) for audio samples.
+Now, **what's a streamer**? Well, for one, [it's an interface](https://godoc.org/github.com/faiface/beep#Streamer). You can think of it as an [`io.Reader`](https://golang.org/pkg/io/#Reader) for audio samples.
 
 > **What are audio samples?** I'm sure you're familiar with the concept of a sound wave. It indicates the air pressure at any point of time. Samples are used to store this sound wave by storing the air pressure at discrete, evenly spaced points of time. If we store the air pressure 44100 times per second, then the sample rate it 44100 samples per second.
 >
