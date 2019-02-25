@@ -173,7 +173,7 @@ We've doubled the sample rate.
 $ go run hello-beep.go
 ```
 
-Unsurprisingly, it plays _double speed_! What can we do about it? Well, for one we can enjoy the fun! But we can also fix it with [`beep.Resample`](https://godoc.org/github.com/faiface/beep#Resample):
+Unsurprisingly, it plays at _double speed_! What can we do about it? Well, for one we can enjoy the fun! But we can also fix it with [`beep.Resample`](https://godoc.org/github.com/faiface/beep#Resample):
 
 ```go
 	done := make(chan bool)
