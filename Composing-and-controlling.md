@@ -228,3 +228,5 @@ And that's it!
 We'll take a look at one more streamer, this time not from the `beep` package, but from the extra `"github.com/faiface/beep/effects"` package. The _effect_ we'll be dealing with is simple: changing volume.
 
 > **What's the deal with volume?** It sounds like an easy thing, but the tricky part is that human volume perception is roughly logarithmic. What it means is that two cars will not be 2x louder that one car, even though the intensity of the signal will double. In fact, that would be silly. Imagine a highway being 100x louder than a single car. Two cars will be, in our perception, lounder than a single car only by a constant. Doubling the number of cars once more will, again, increase the volume by the same constant. You see what's going on: _to get a perception of increasing the volume by a constant, we need to multiply the intensity of the signal_.
+
+TODO
