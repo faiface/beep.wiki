@@ -142,3 +142,41 @@ $ go run loop.go
 Enjoy.
 
 **Notice one thing.** We've wrapped the original `streamer` in `beep.Loop`, then we wrapped that in `beep.ResampleRatio`, but we're still getting and printing the current position directly from the original `streamer`! That's right. It nicely demonstrates how `beep.Loop` and `beep.ResampleRatio` use the original streamer, each time taking only as much data as they need.
+
+## Ctrl
+
+Now we'll learn about another streamer. This time, we'll not only construct it, but we'll have dynamic control over it. Namely, we'll be able to pause and resume playback.
+
+First, let's get rid of all the unnecessary code and start clean:
+
+```go
+package main
+
+import (
+	"log"
+	"os"
+	"time"
+
+	"github.com/faiface/beep/mp3"
+	"github.com/faiface/beep/speaker"
+)
+
+func main() {
+	f, err := os.Open("Crescendolls.mp3")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	streamer, format, err := mp3.Decode(f)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer streamer.Close()
+
+	speaker.Init(format.SampleRate, format.SampleRate.N(time.Second/10))
+
+	// TODO
+}
+```
+
+Our goal will be to play the song, then pause when the user enters a newline, then resume when they enter it again, and so on.
