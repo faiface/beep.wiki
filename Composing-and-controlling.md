@@ -132,10 +132,10 @@ This speeds up the playback 5x, so the output will look like this:
 
 ```
 $ go run loop.go
-5s
-10s
-15s
-20s
+6s
+11s
+16s
+21s
 ...
 ```
 
