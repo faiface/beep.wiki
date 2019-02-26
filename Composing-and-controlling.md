@@ -64,7 +64,7 @@ We've replaced the simple `<-done` line with a more complex loop. It finishes wh
 
 Let's analyze how we do that. First, we lock the speaker with `speaker.Lock()`. Why is that? The speaker is pulling data from the `streamer` in the background, concurrently with the rest of the program. Locking the speaker temporarily prevents it from accessing all streamers. That way, we can safely access active streamers without running into race conditions.
 
-After locking the speaker, we simply convert the `speaker.Position()` to a `time.Duration`, round it to seconds and print it out. Then we unlock the speaker so that the playback can continue.
+After locking the speaker, we simply convert the `streamer.Position()` to a `time.Duration`, round it to seconds and print it out. Then we unlock the speaker so that the playback can continue.
 
 Let's run it!
 
