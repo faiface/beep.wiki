@@ -1,4 +1,4 @@
-### [Home](https://github.com/faiface/pixel/wiki)
+### [Home](https://github.com/faiface/beep/wiki)
 
 ### [Hello, Beep!](https://github.com/faiface/beep/wiki/Hello,-Beep!)
 ### [Composing and controlling](https://github.com/faiface/beep/wiki/Composing-and-controlling)
