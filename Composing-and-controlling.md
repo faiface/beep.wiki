@@ -246,7 +246,7 @@ Four fields here. The first one is obvious. The second one means this: _to incre
 
 Now, pausing is bad, right? It ruins the experience! So, we'll punish the user for pausing. Whenever the user pauses, we will increase the volume. Sounds fun? Let's do it!
 
-First, we will wrap the `ctrl` streamer in `effects.Volume`:
+First, we will wrap the `ctrl` streamer in `effects.Volume` (we can't do it the other way aroung, because `effects.Volume` is not a `beep.StreamSeeker`, just a `beep.Streamer` and `beep.Ctrl` requires a `beep.StreamSeeker`):
 
 ```go
 	ctrl := &beep.Ctrl{Streamer: beep.Loop(-1, streamer), Paused: false}
