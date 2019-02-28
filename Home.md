@@ -6,4 +6,6 @@ Hi!
 
 Although Beep is easy to use, a tutorial is always helpful.
 
+Choose the first part of the tutorial from the panel on the right.
+
 For more details about the specifics of Beep API, visit [GoDoc](https://godoc.org/github.com/faiface/beep).
