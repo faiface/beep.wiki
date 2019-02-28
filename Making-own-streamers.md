@@ -207,3 +207,5 @@ func main() {
 And that's it!
 
 We've learned a lot today. _Now, go, brave programmer, make new streamers, make new music players, make new artificial sound generators, whatever, go make the world a better place!_
+
+> **Why isn't the `Queue` type implemented in Beep?** So that I could make this tutorial.
