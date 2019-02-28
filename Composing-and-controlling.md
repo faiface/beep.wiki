@@ -260,3 +260,54 @@ First, we will wrap the `ctrl` streamer in `effects.Volume` (we can't do it the 
 ```
 
 Once again, `Volume` of 0 means _unchanged_ volume, not muted.
+
+Now, let's increase the volume whenever the user pauses or resumes playback:
+
+```go
+	for {
+		fmt.Print("Press [ENTER] to pause/resume. ")
+		fmt.Scanln()
+
+		speaker.Lock()
+		ctrl.Paused = !ctrl.Paused
+		volume.Volume += 0.5 // <-- this right here
+		speaker.Unlock()
+	}
+```
+
+Done!
+
+But well, just increasing the volume might not be enought a punishment. Let's also speed up the playback, that'll show them! So, we'll aditionally wrap with [`beep.ResampleRatio`](https://godoc.org/github.com/faiface/beep#ResampleRatio):
+
+```go
+	ctrl := &beep.Ctrl{Streamer: beep.Loop(-1, streamer), Paused: false}
+	volume := &effects.Volume{
+		Streamer: ctrl,
+		Base:     2,
+		Volume:   0,
+		Silent:   false,
+	}
+	speedy := beep.ResampleRatio(4, 1, volume)
+	speaker.Play(speedy)
+```
+
+We're starting with the resampling ratio of 1: no change in speed. But, we'll increase the ratio whenever the user pauses or resumes:
+
+```go
+	for {
+		fmt.Print("Press [ENTER] to pause/resume. ")
+		fmt.Scanln()
+
+		speaker.Lock()
+		ctrl.Paused = !ctrl.Paused
+		volume.Volume += 0.5
+		speedy.SetRatio(speedy.Ratio() + 0.1) // <-- right here
+		speaker.Unlock()
+	}
+```
+
+And that's it! This will guarantee that no one will use the pause/resume feature ever again!
+
+## Conclusion
+
+The main thing to take away from the part is that while each streamer only does a specific thing (`beep.Ctrl` pauses, `beep.Volume` changes volume, etc.) you can easily combine them together and create your own, powerful _"DJ panels"_. This flexibility and modularity allows for easily extending Beep with new effects and being able to seamlessly integrating them into existing code without any restructuring. This is, in my opinion, the biggest benefit of Beep's design.
