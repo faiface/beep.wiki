@@ -100,3 +100,110 @@ We've changed the streamer from a struct to a function, so we need to replace al
 ## Queue
 
 Well, that was simple. How about something more complex?
+
+Remember [`beep.Seq`](https://godoc.org/github.com/faiface/beep#Seq). It takes a bunch of streamers and streams them one by one. Here, we'll do something similar, but dynamic. We'll make a queue.
+
+Initially, it'll be empty and it'll stream silence. But, we'll be able to use its `Add` method to add streamers to it. It'll add them to the queue and play them one by one. We will be able to call `Add` at any time and add more songs to the queue. They'll start playing when all the previous songs finish.
+
+Let's get to it! The `Queue` type needs just one thing to remember: the streamers left to play.
+
+```go
+type Queue struct {
+	streamers []beep.Streamer
+}
+```
+
+We need a method to add new streamers to the queue:
+
+```go
+func (q *Queue) Add(streamers ...beep.Streamer) {
+	q.streamers = append(q.streamers, streamers...)
+}
+```
+
+Now, all that's remaining is to implement the streamer interface. Here's the `Stream` method with comments for understanding:
+
+```go
+func (q *Queue) Stream(samples [][2]float64) (n int, ok bool) {
+	// We use the filled variable to track how many samples we've
+	// successfully filled already. We loop until all samples are filled.
+	filled := 0
+	for filled < len(samples) {
+		// There are no streamers in the queue, so we stream silence.
+		if len(q.streamers) == 0 {
+			for i := range samples[filled:] {
+				samples[i][0] = 0
+				samples[i][1] = 0
+			}
+			break
+		}
+
+		// We stream from the first streamer in the queue.
+		n, ok := q.streamers[0].Stream(samples[filled:])
+		// If it's drained, we pop it from the queue, thus continuing with
+		// the next streamer.
+		if !ok {
+			q.streamers = q.streamers[1:]
+		}
+		// We shift away the samples filled by the first streamer in the queue.
+		filled += n
+	}
+	return len(samples), true
+}
+```
+
+And here's the trivial `Err` method:
+
+```go
+func (q *Queue) Err() error {
+	return nil
+}
+```
+
+Alright! Now we've gotta use the queue somehow. Here's how we're gonna use it: we'll let the user type the name of a file on the command line and we'll load the file and add it to the queue. If there were no songs in the queue before, it'll start playing immediately. Of course, it'll be a little cumbersome, because there will be no tab-completion, but whatever, it'll be something.
+
+Here's how it's done (again, with comments):
+
+```go
+func main() {
+	sr := beep.SampleRate(44100)
+	speaker.Init(sr, sr.N(time.Second/10))
+
+	// A zero Queue is an empty Queue.
+	var queue Queue
+	speaker.Play(&queue)
+
+	for {
+		var name string
+		fmt.Print("Type an MP3 file name: ")
+		fmt.Scanln(&name)
+
+		// Open the file on the disk.
+		f, err := os.Open(name)
+		if err != nil {
+			fmt.Println(err)
+			continue
+		}
+
+		// Decode it.
+		streamer, format, err := mp3.Decode(f)
+		if err != nil {
+			fmt.Println(err)
+			continue
+		}
+
+		// The speaker's sample rate is fixed at 44100. Therefore, we need to
+		// resample the file in case it's in a different sample rate.
+		resampled := beep.Resample(4, format.SampleRate, sr, streamer)
+
+		// And finally, we add the song to the queue.
+		speaker.Lock()
+		queue.Add(resampled)
+		speaker.Unlock()
+	}
+}
+```
+
+And that's it!
+
+We've learned a lot today. _Now, go, brave programmer, make new streamers, make new music players, make new artificial sound generators, whatever, go make the world a better place!_
