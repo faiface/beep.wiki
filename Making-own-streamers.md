@@ -145,7 +145,7 @@ func (q *Queue) Stream(samples [][2]float64) (n int, ok bool) {
 		if !ok {
 			q.streamers = q.streamers[1:]
 		}
-		// We shift away the samples filled by the first streamer in the queue.
+		// We update the number of filled samples.
 		filled += n
 	}
 	return len(samples), true
