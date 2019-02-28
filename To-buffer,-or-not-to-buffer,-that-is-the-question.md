@@ -46,7 +46,7 @@ First, we need to create a buffer:
 	buffer := beep.NewBuffer(format)
 ```
 
-A buffer doesn't store samples as a slice of `[2]float64`s, because that would take up too much space. Instead, it encodes them to bytes. That's why it requires a format - aside from sample rate (which is not used by buffer), [`beep.Format`](https://godoc.org/github.com/faiface/beep#Format) specifies the number of channels and the number of bytes per sample. Those are used to determine how to encode the samples.
+A buffer doesn't store samples as a slice of `[2]float64`s, because that would take up too much space. Instead, it encodes them as bytes. That's why it requires a format - aside from sample rate (which is not used by buffer), [`beep.Format`](https://godoc.org/github.com/faiface/beep#Format) specifies the number of channels and the number of bytes per sample. Those are used to determine how to encode the samples.
 
 We'll use the same format as the loaded audio file. That way we won't lose any quality.
 
