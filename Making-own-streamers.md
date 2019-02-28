@@ -46,3 +46,57 @@ func (n Noise) Err() error {
 	return nil
 }
 ```
+
+Now it's done and we can use it in a program:
+
+```go
+func main() {
+	sr := beep.SampleRate(44100)
+	speaker.Init(sr, sr.N(time.Second/10))
+	speaker.Play(Noise{})
+	select {}
+}
+```
+
+This will play noise indefinitely. Or, if we only want to play it for a certain period of time, we can use [`beep.Take`](https://godoc.org/github.com/faiface/beep#Take):
+
+```go
+func main() {
+	sr := beep.SampleRate(44100)
+	speaker.Init(sr, sr.N(time.Second/10))
+
+	done := make(chan bool)
+	speaker.Play(beep.Seq(beep.Take(sr.N(5*time.Second), Noise{}), beep.Callback(func() {
+		done <- true
+	})))
+	<-done
+}
+```
+
+This will play noise for 5 seconds.
+
+Since streamers that never fail are fairly common, Beep provides a helper type called [`beep.StreamerFunc`](https://godoc.org/github.com/faiface/beep#StreamerFunc), which is defined like this:
+
+```go
+type StreamerFunc func(samples [][2]float64) (n int, ok bool)
+```
+
+It implements the `Streamer` interface by calling itself from the `Stream` method and always returning `nil` from the `Err` method. As you can surely see, we can simplify our `Noise` streamer definition by getting rid of the custom type and using `StreamerFunc` instead:
+
+```go
+func Noise() beep.Streamer {
+	return beep.StreamerFunc(func(samples [][2]float64) (n int, ok bool) {
+		for i := range samples {
+			samples[i][0] = rand.Float64()*2 - 1
+			samples[i][1] = rand.Float64()*2 - 1
+		}
+		return len(samples), true
+	})
+}
+```
+
+We've changed the streamer from a struct to a function, so we need to replace all `Noise{}` with `Noise()`, but other than that, everything will be the same.
+
+## Queue
+
+Well, that was simple. How about something more complex?
