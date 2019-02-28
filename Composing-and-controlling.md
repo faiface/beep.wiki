@@ -227,6 +227,36 @@ And that's it!
 
 We'll take a look at one more streamer, this time not from the `beep` package, but from the extra `"github.com/faiface/beep/effects"` package. The _effect_ we'll be dealing with is simple: changing volume.
 
-> **What's the deal with volume?** It sounds like an easy thing, but the tricky part is that human volume perception is roughly logarithmic. What it means is that two cars will not be 2x louder that one car, even though the intensity of the signal will double. In fact, that would be silly. Imagine a highway being 100x louder than a single car. Two cars will be, in our perception, lounder than a single car only by a constant. Doubling the number of cars once more will, again, increase the volume by the same constant. You see what's going on: _to get a perception of increasing the volume by a constant, we need to multiply the intensity of the signal_.
+> **What's the deal with volume?** It sounds like an easy thing, but the tricky part is that human volume perception is roughly logarithmic. What it means is that two cars will not be 2x louder that one car, even though the intensity of the signal will double. In fact, that would be silly. Imagine a highway being 100x louder than a single car. Two cars will be, in our perception, louder than a single car only by a constant. Doubling the number of cars once more will, again, increase the volume by the same constant. You see what's going on: _to get a perception of increasing the volume by a constant, we need to multiply the intensity of the signal_.
 
-TODO
+The [`effects.Volume`](https://godoc.org/github.com/faiface/beep/effects#Volume) streamer is, just like `beep.Ctrl`, a struct and looks like this:
+
+```go
+type Volume struct {
+	Streamer beep.Streamer
+	Base     float64
+	Volume   float64
+	Silent   bool
+}
+```
+
+Four fields here. The first one is obvious. The second one means this: _to increase the `Volume` by 1 means to multiply the signal (samples) by `Base`_. The `Volume` of 0 means unchanged volume, going into the positive numbers increases the volume while going into the negative one decreases it. For example, the `Volume` of -1 divides the signal by `Base`. In general, the signal will be multiplied by `math.Pow(Base, Volume)`. Since there's no `Volume` value that would completely silence the audio, an additional `Silent` flag is needed. Setting it to true will not pause the playback but will make it silent.
+
+> **What's a good `Base` value?** If you've heard about [Decibels](https://en.wikipedia.org/wiki/Decibel), you might be tempted to say that 10 is the right value. From my experience, that is not true at all. The most natural `Base` values I've found were somewhere around 2.
+
+Now, pausing is bad, right? It ruins the experience! So, we'll punish the user for pausing. Whenever the user pauses, we will increase the volume. Sounds fun? Let's do it!
+
+First, we will wrap the original streamer in `effects.Volume`:
+
+```go
+	volume := &effects.Volume{
+		Streamer: streamer,
+		Base:     2,
+		Volume:   0,
+		Silent:   false,
+	}
+	ctrl := &beep.Ctrl{Streamer: beep.Loop(-1, volume), Paused: false}
+	speaker.Play(ctrl)
+```
+
+Once again, `Volume` of 0 means _unchanged_ volume, not muted.
