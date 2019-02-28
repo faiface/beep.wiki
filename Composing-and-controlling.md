@@ -246,17 +246,17 @@ Four fields here. The first one is obvious. The second one means this: _to incre
 
 Now, pausing is bad, right? It ruins the experience! So, we'll punish the user for pausing. Whenever the user pauses, we will increase the volume. Sounds fun? Let's do it!
 
-First, we will wrap the original streamer in `effects.Volume`:
+First, we will wrap the `ctrl` streamer in `effects.Volume`:
 
 ```go
+	ctrl := &beep.Ctrl{Streamer: beep.Loop(-1, streamer), Paused: false}
 	volume := &effects.Volume{
-		Streamer: streamer,
+		Streamer: ctrl,
 		Base:     2,
 		Volume:   0,
 		Silent:   false,
 	}
-	ctrl := &beep.Ctrl{Streamer: beep.Loop(-1, volume), Paused: false}
-	speaker.Play(ctrl)
+	speaker.Play(volume)
 ```
 
 Once again, `Volume` of 0 means _unchanged_ volume, not muted.
