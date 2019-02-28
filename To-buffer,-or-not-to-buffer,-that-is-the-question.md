@@ -67,7 +67,7 @@ At this point, `streamer` is drained and no longer needed. We can close it (that
 	streamer.Close()
 ```
 
-Good. Now that we've loaded the audio into memory, how do we play it? It's easy. Buffer has a special method called [`Streamer`](https://godoc.org/github.com/faiface/beep#Buffer.Streamer). It takes two `int`s specifying the interval of the buffer's samples we'd like to stream and returns a [`beep.StreamSeeker`] that streams that interval.
+Good. Now that we've loaded the audio into memory, how do we play it? It's easy. Buffer has a special method called [`Streamer`](https://godoc.org/github.com/faiface/beep#Buffer.Streamer). It takes two `int`s specifying the interval of the buffer's samples we'd like to stream and returns a [`beep.StreamSeeker`](https://godoc.org/github.com/faiface/beep#StreamSeeker) that streams that interval.
 
 > **Note:** Because it returns a `beep.StreamSeeker`, we can loop it and rewind it as we like.
 
