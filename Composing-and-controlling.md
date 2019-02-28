@@ -312,4 +312,4 @@ And that's it! This will guarantee that no one will use the pause/resume feature
 
 The main takeaway from this part is that while each streamer only does a specific thing (`beep.Ctrl` pauses, `beep.Volume` changes volume, etc.) you can easily combine them together and create your own, powerful _"DJ panels"_. This flexibility and modularity allows for easily extending Beep with new effects and being able to seamlessly integrate them into existing code without any restructuring. This is, in my opinion, the biggest benefit of Beep's design.
 
-Look into the documentation of both [`beep`](https://godoc.org/github.com/faiface/beep) and [`effects`](https://godoc.org/github.com/faiface/beep/effects) to find more useful streamers.
+Look into the documentation of both [`beep`](https://godoc.org/github.com/faiface/beep) and [`effects`](https://godoc.org/github.com/faiface/beep/effects) to find other useful streamers.
