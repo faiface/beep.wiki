@@ -81,7 +81,7 @@ Since streamers that never fail are fairly common, Beep provides a helper type c
 type StreamerFunc func(samples [][2]float64) (n int, ok bool)
 ```
 
-It implements the `Streamer` interface by calling itself from the `Stream` method and always returning `nil` from the `Err` method. As you can surely see, we can simplify our `Noise` streamer definition by getting rid of the custom type and using `StreamerFunc` instead:
+It implements the `Streamer` interface by calling itself from the `Stream` method and always returning `nil` from the `Err` method. As you can surely see, we can simplify our `Noise` streamer definition by getting rid of the custom type and using `beep.StreamerFunc` instead:
 
 ```go
 func Noise() beep.Streamer {
