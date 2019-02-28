@@ -246,7 +246,7 @@ Four fields here. The first one is obvious. The second one means this: _to incre
 
 Now, pausing is bad, right? It ruins the experience! So, we'll punish the user for pausing. Whenever the user pauses, we will increase the volume. Sounds fun? Let's do it!
 
-First, we will wrap the `ctrl` streamer in `effects.Volume` (we can't do it the other way aroung, because `effects.Volume` is not a `beep.StreamSeeker`, just a `beep.Streamer` and `beep.Ctrl` requires a `beep.StreamSeeker`):
+First, we will wrap the `ctrl` streamer in `effects.Volume` (we can't do it the other way around, because `effects.Volume` is not a `beep.StreamSeeker`, just a `beep.Streamer` and `beep.Ctrl` requires a `beep.StreamSeeker`):
 
 ```go
 	ctrl := &beep.Ctrl{Streamer: beep.Loop(-1, streamer), Paused: false}
@@ -277,7 +277,7 @@ Now, let's increase the volume whenever the user pauses or resumes playback:
 
 Done!
 
-But well, just increasing the volume might not be enought a punishment. Let's also speed up the playback, that'll show them! So, we'll aditionally wrap with [`beep.ResampleRatio`](https://godoc.org/github.com/faiface/beep#ResampleRatio):
+But well, just increasing the volume might not be enough a punishment. Let's also speed up the playback, that'll show them! So, we'll additionally wrap with [`beep.ResampleRatio`](https://godoc.org/github.com/faiface/beep#ResampleRatio):
 
 ```go
 	ctrl := &beep.Ctrl{Streamer: beep.Loop(-1, streamer), Paused: false}
@@ -310,4 +310,4 @@ And that's it! This will guarantee that no one will use the pause/resume feature
 
 ## Conclusion
 
-The main thing to take away from the part is that while each streamer only does a specific thing (`beep.Ctrl` pauses, `beep.Volume` changes volume, etc.) you can easily combine them together and create your own, powerful _"DJ panels"_. This flexibility and modularity allows for easily extending Beep with new effects and being able to seamlessly integrating them into existing code without any restructuring. This is, in my opinion, the biggest benefit of Beep's design.
+The main thing to take away from the part is that while each streamer only does a specific thing (`beep.Ctrl` pauses, `beep.Volume` changes volume, etc.) you can easily combine them together and create your own, powerful _"DJ panels"_. This flexibility and modularity allows for easily extending Beep with new effects and being able to seamlessly integrate them into existing code without any restructuring. This is, in my opinion, the biggest benefit of Beep's design.
