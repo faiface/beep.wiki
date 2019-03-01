@@ -101,7 +101,7 @@ We've changed the streamer from a struct to a function, so we need to replace al
 
 Well, that was simple. How about something more complex?
 
-Remember [`beep.Seq`](https://godoc.org/github.com/faiface/beep#Seq). It takes a bunch of streamers and streams them one by one. Here, we'll do something similar, but dynamic. We'll make a queue.
+Remember [`beep.Seq`](https://godoc.org/github.com/faiface/beep#Seq)? It takes a bunch of streamers and streams them one by one. Here, we'll do something similar, but dynamic. We'll make a queue.
 
 Initially, it'll be empty and it'll stream silence. But, we'll be able to use its `Add` method to add streamers to it. It'll add them to the queue and play them one by one. We will be able to call `Add` at any time and add more songs to the queue. They'll start playing when all the previous songs finish.
 
