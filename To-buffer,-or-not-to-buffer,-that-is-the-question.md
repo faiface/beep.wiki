@@ -2,7 +2,7 @@ The root data source of all audio we've worked with so far was an audio file. Th
 
 In this part, we'll learn how to load a sound to memory and then stream it from there.
 
-**We'll fire guns today!** Go ahead and download some gunshot sound (for example [from here](http://soundbible.com/tags-gun.html); I downloaded WAVs from there, because MP3s cause the decoder to [crash for some reason](https://github.com/hajimehoshi/go-mp3/issues/30)). We'll start by loading and decoding the sound:
+**We'll fire guns today!** Go ahead and download some gunshot sound (for example [from here](http://soundbible.com/tags-gun.html)). We'll start by loading and decoding the sound:
 
 ```go
 package main
@@ -11,16 +11,16 @@ import (
 	"log"
 	"os"
 
-	"github.com/faiface/beep/wav"
+	"github.com/faiface/beep/mp3"
 )
 
 func main() {
-	f, err := os.Open("gunshot.wav")
+	f, err := os.Open("gunshot.mp3")
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	streamer, format, err := wav.Decode(f)
+	streamer, format, err := mp3.Decode(f)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -36,7 +36,7 @@ Now, to load audio into memory, we obviously need to store it somewhere. Beep ha
 First, we need to create a buffer (we don't really need to initialize the speaker before making the buffer):
 
 ```go
-	streamer, format, err := wav.Decode(f)
+	streamer, format, err := mp3.Decode(f)
 	if err != nil {
 		log.Fatal(err)
 	}
