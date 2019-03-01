@@ -33,7 +33,7 @@ func main() {
 
 Notice that we omitted the `defer streamer.Close()` line. That's because we actually will be closing the streamer before finishing the program.
 
-Now, to load audio into memory, we obviously need to store it somewhere. Beep has us covered with [`beep.Buffer`](https://godoc.org/github.com/faiface/beep#Buffer). Don't confuse it with the speaker's buffer, whose size we set with `speaker.Init`. This buffer is for storing audio samples. It's very much like [`bytes.Buffer`](https://golang.org/pkg/bytes/#Buffer), except is a for storing samples, not bytes, and is simpler.
+Now, to load audio into memory, we obviously need to store it somewhere. Beep has us covered with [`beep.Buffer`](https://godoc.org/github.com/faiface/beep#Buffer). Don't confuse it with the speaker's buffer, whose size we set with `speaker.Init`. This buffer is very much like [`bytes.Buffer`](https://golang.org/pkg/bytes/#Buffer), except is a for storing samples, not bytes, and is simpler.
 
 First, we need to create a buffer (we don't really need to initialize the speaker before making the buffer):
 
