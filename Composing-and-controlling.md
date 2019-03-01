@@ -206,7 +206,7 @@ This time, we don't need to hang until the song finishes, because we'll instead 
 	}
 ```
 
-That's the structure of the loop. Prompt the user, get the newline. All that's missing is actually pausing and resuming playback.
+That's the structure of the loop. Prompt the user, get the newline. All that's missing is actually pausing and resuming the playback.
 
 To do that, all we have to do is to switch the `Paused` flag in `ctrl`. Well, almost all. We also need to lock the speaker, because we are accessing an active streamer.
 
