@@ -190,7 +190,7 @@ The goal is to enable the user to pause and resume the song by entering a newlin
 
 This is a little different. All previous streamers were constructed using some constructor function, `beep.Seq`, `beep.Resample`, etc., but all we do here is directly make a struct. As you can see, the struct has two fields: the wrapped streamer, and a `Paused` flag. Here's how the `Ctrl` streamer works: when `Paused` is `false`, it streams from the wrapped streamer; when it's `true`, it streams silence.
 
-Also, this time we don't need to hang until the song finishes, because we'll instead be handling user input in an infinite loop. Let's do that:
+This time, we don't need to hang until the song finishes, because we'll instead be handling user input in an infinite loop. Let's do that:
 
 ```go
 	speaker.Init(format.SampleRate, format.SampleRate.N(time.Second/10))
