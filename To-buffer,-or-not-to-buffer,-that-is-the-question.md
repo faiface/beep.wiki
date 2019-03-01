@@ -26,6 +26,8 @@ func main() {
 	}
 
 	speaker.Init(format.SampleRate, format.SampleRate.N(time.Second/10))
+
+	// TODO
 }
 ```
 
