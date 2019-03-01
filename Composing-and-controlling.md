@@ -240,7 +240,7 @@ type Volume struct {
 }
 ```
 
-Four fields here. The first one is obvious. The second one means this: _to increase the `Volume` by 1 means to multiply the signal (samples) by `Base`_. The `Volume` of 0 means unchanged volume, going into the positive numbers increases the volume while going into the negative one decreases it. For example, the `Volume` of -1 divides the signal by `Base`. In general, the signal will be multiplied by `math.Pow(Base, Volume)`. Since there's no `Volume` value that would completely silence the audio, an additional `Silent` flag is needed. Setting it to true will not pause the playback but will make it silent.
+Four fields here. The first one is obvious. The second one means this: _to increase the `Volume` by 1 means to multiply the signal (samples) by `Base`_. The `Volume` of 0 means unchanged volume, going into the positive numbers increases the volume, and going into the negative ones decreases it. For example, the `Volume` of -1 divides the signal by `Base`. In general, the signal will be multiplied by `math.Pow(Base, Volume)`. Since there's no `Volume` value that would completely silence the audio, an additional `Silent` flag is needed. Setting it to true will not pause the playback but will make it silent.
 
 > **What's a good `Base` value?** If you've heard about [Decibels](https://en.wikipedia.org/wiki/Decibel), you might be tempted to say that 10 is the right value. From my experience, that is not true at all. The most natural `Base` values I've found were somewhere around 2.
 
