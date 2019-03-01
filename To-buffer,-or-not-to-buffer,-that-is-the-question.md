@@ -52,7 +52,7 @@ A buffer doesn't store samples as a slice of `[2]float64`s, because that would t
 
 We'll use the same format as the loaded audio file. That way we won't lose any quality.
 
-Now we need to put the contents of `streamer` inside `buffer`. How do we do that? We do that with the [`buffer.Append`](https://godoc.org/github.com/faiface/beep#Buffer.Append).
+Now we need to put the contents of `streamer` inside `buffer`. How do we do that? We do that with [`buffer.Append`](https://godoc.org/github.com/faiface/beep#Buffer.Append).
 
 ```go
 	buffer := beep.NewBuffer(format)
