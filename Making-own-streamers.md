@@ -19,7 +19,7 @@ To make our very own streamer, all that's needed is implementing that interface.
 
 ## Noise generator
 
-This will probably be the simplest streamer ever. It'll stream completely random samples, resulting in a noise. To implement an interface, we need to make a type. The noise generator requires no state, so it'll be an empty struct:
+This will probably be the simplest streamer ever. It'll stream completely random samples, resulting in a noise. To implement any interface, we need to make a type. The noise generator requires no state, so it'll be an empty struct:
 
 ```go
 type Noise struct{}
