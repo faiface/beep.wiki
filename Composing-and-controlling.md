@@ -179,7 +179,7 @@ func main() {
 }
 ```
 
-The goal is to enable the user to pause and resume the song by entering a newline. Pretty simple user interface. First, let's play the song on the loop. But, we'll additionally wrap it in `beep.Ctrl`, which will enable us to pause the playback:
+The goal is to enable the user to pause and resume the song by entering a newline. Pretty simple user interface. First, let's play the song on the loop. But, we'll additionally wrap it in a `beep.Ctrl`, which will enable us to pause the playback:
 
 ```go
 	speaker.Init(format.SampleRate, format.SampleRate.N(time.Second/10))
