@@ -2,7 +2,7 @@ The root data source of all audio we've worked with so far was an audio file. Th
 
 In this part, we'll learn how to load a sound to memory and then stream it from there.
 
-**We'll fire guns today!** Go ahead and download some gunshot sound (for example [from here](http://soundbible.com/tags-gun.html)). We'll start by loading and decoding the sound:
+**We'll fire guns today!** Go ahead and download some gunshot sound (for example [from here](https://www.freesoundeffects.com/)). We'll start by loading and decoding the sound:
 
 ```go
 package main
