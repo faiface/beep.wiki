@@ -98,7 +98,7 @@ Another such streamer is [`beep.Loop`](https://godoc.org/github.com/faiface/beep
 	})))
 ```
 
-The `beep.Loop` function takes two arguments: the loop count, and a [`beep.StreamSeeker`](https://godoc.org/github.com/faiface/beep#StreamSeeker). It can't take just a regular `beep.Streamer` because it needs to rewind it for looping. Thankfully, the `streamer` is a `beep.StreamSeeker`.
+The `beep.Loop` function takes two arguments: the loop count, and a [`beep.StreamSeeker`](https://godoc.org/github.com/faiface/beep#StreamSeeker). It can't take just a regular [`beep.Streamer`](https://godoc.org/github.com/faiface/beep#Streamer) because it needs to rewind it for looping. Thankfully, the `streamer` is a `beep.StreamSeeker`.
 
 Now, run the program and wait until the audio finishes:
 
